@@ -1,0 +1,19 @@
+/* Portada: saludo, nombre en grande, rol, bio y botones. */
+.hero{padding:56px 0 84px}
+.hero-loc{margin:0;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;color:var(--on-purple-2)}
+.pill{padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+h1{margin:34px 0 0;font-weight:800}
+.hello{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;margin-bottom:8px;color:var(--on-purple-2)}
+.name{display:block;font-size:clamp(64px,18.6vw,272px);font-stretch:75%;letter-spacing:-.035em;line-height:.84;font-variation-settings:"opsz" 96}
+.name>span{display:inline-block}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;margin-top:52px;align-items:start}
+.role{margin:0;font-size:clamp(28px,3vw,42px);font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.1}
+.bio{margin:0;font-size:18.5px;line-height:1.6;color:var(--on-purple-2);max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+@media (max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+@media (max-width:700px){
+  .hero{padding:36px 0 60px}
+  .name{font-size:clamp(64px,35vw,150px)}
+  .name>span{display:block}
+}

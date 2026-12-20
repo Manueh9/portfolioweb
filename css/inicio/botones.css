@@ -1,0 +1,10 @@
+/* Botones (.btn y sus variantes), usados en la portada, el contacto y el modal. */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.btn:hover{transform:none}}
+.btn-pop{background:var(--pop);color:#170B3B}
+.btn-line{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-purple{background:var(--purple);color:#fff}
+:root[data-theme="dark"] .btn-purple{background:#6A45F0}
+.btn-sm{padding:9px 16px;font-size:14.5px}

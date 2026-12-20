@@ -1,0 +1,73 @@
+/* Animaciones de los proyectos: certificado de trycert y servidor de ServerForge CLI. */
+/* ===== animación trycert (certificado escaneado -> verificado) ===== */
+.tc-art{background:var(--tc-bg,radial-gradient(120% 110% at 50% -8%,#16483b 0%,#0c2a23 55%,#08201a 100%));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tc-stage{position:relative;width:212px;max-width:80%;aspect-ratio:1 / 1.12}
+.tc-cert{position:absolute;inset:0;background:#f5f1e7;border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55), inset 0 0 0 1px rgba(192,73,47,.28), inset 0 0 0 5px #f5f1e7, inset 0 0 0 6px rgba(192,73,47,.22);padding:15px 13px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;z-index:1}
+.tc-ico{width:25px;height:25px;border-radius:7px;background:#0f7a5f;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;margin-bottom:7px}
+.tc-k{font-family:var(--anim-mono,'JetBrains Mono',monospace);font-size:7px;letter-spacing:.16em;color:#c0492f;font-weight:700}
+.tc-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;width:100%}
+.tc-sub{font-size:8px;color:#8a8275}
+.tc-name{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#20251f;line-height:1.04}
+.tc-course{font-size:9px;color:#5d5950}
+.tc-bottom{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.tc-foot{display:flex;align-items:center;gap:6px}
+.tc-id{font-family:var(--anim-mono,'JetBrains Mono',monospace);font-size:6.5px;color:#7a7468;letter-spacing:.03em}
+.tc-seal{width:23px;height:23px;border-radius:50%;background:#c0492f;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 2px rgba(192,73,47,.22)}
+.tc-fill{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,122,95,.30),rgba(15,122,95,.06));transform-origin:top;transform:scaleY(0);opacity:0;border-radius:10px;z-index:4;pointer-events:none;animation:tcFill 4.2s cubic-bezier(.45,0,.55,1) infinite}
+.tc-scan{position:absolute;left:-3%;right:-3%;top:0;height:16px;background:linear-gradient(180deg,transparent,rgba(150,255,220,.9) 50%,transparent);box-shadow:0 0 16px 4px rgba(90,235,185,.6);border-radius:50%;opacity:0;z-index:5;pointer-events:none;animation:tcScan 4.2s cubic-bezier(.45,0,.55,1) infinite}
+.tc-badge{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) scale(.6) rotate(-7deg);background:#0f7a5f;color:#fff;font-family:var(--anim-sans,sans-serif);font-weight:700;font-size:13px;padding:7px 15px;border-radius:999px;display:flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:0 12px 26px -10px rgba(0,0,0,.55);opacity:0;z-index:6;animation:tcBadge 4.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes tcScan{0%{top:-8%;opacity:0}5%{opacity:1}33%{top:100%;opacity:1}40%{top:100%;opacity:0}100%{top:100%;opacity:0}}
+@keyframes tcFill{0%{transform:scaleY(0);opacity:0}5%{opacity:1}33%{transform:scaleY(1);opacity:1}43%{opacity:0}100%{transform:scaleY(1);opacity:0}}
+@keyframes tcBadge{0%,34%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-7deg)}43%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(-7deg)}50%{transform:translate(-50%,-50%) scale(1) rotate(-7deg)}86%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}96%,100%{opacity:0;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}}
+@media (prefers-reduced-motion: reduce){.tc-scan,.tc-fill{display:none}.tc-badge{opacity:1;animation:none;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}}
+
+/* ===== animación ServerForge CLI (servidor configurándose y asegurándose) ===== */
+.sf-art{background:var(--sf-bg,radial-gradient(120% 120% at 50% -10%,#0f3a34 0%,#0c2620 55%,#081a16 100%));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sf-stage{position:relative;width:268px;max-width:84%}
+.sf-win{background:#0a1119;border:1px solid rgba(255,255,255,.10);border-radius:12px;overflow:hidden;box-shadow:0 22px 48px -22px rgba(0,0,0,.65)}
+.sf-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.sf-dot{width:9px;height:9px;border-radius:50%}
+.sf-cmd{margin-left:auto;font-family:var(--anim-mono,'JetBrains Mono',monospace);font-size:9.5px;color:#4ade80;letter-spacing:.03em}
+.sf-body{padding:13px 14px 15px;position:relative}
+.sf-row{display:flex;align-items:center;gap:8px;height:21px;font-family:var(--anim-mono,'JetBrains Mono',monospace);font-size:10.5px;color:#55607a}
+.sf-tick{width:13px;height:13px;border-radius:4px;border:1.5px solid #2a3550;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0a1119}
+.sf-tick svg{opacity:0}
+.sf-r1{animation:sfT1 6s linear infinite}
+.sf-r2{animation:sfT2 6s linear infinite}
+.sf-r3{animation:sfT3 6s linear infinite}
+.sf-r4{animation:sfT4 6s linear infinite}
+.sf-r5{animation:sfT5 6s linear infinite}
+.sf-r1 .sf-tick{animation:sfK1 6s linear infinite}
+.sf-r2 .sf-tick{animation:sfK2 6s linear infinite}
+.sf-r3 .sf-tick{animation:sfK3 6s linear infinite}
+.sf-r4 .sf-tick{animation:sfK4 6s linear infinite}
+.sf-r5 .sf-tick{animation:sfK5 6s linear infinite}
+.sf-r1 .sf-tick svg{animation:sfS1 6s linear infinite}
+.sf-r2 .sf-tick svg{animation:sfS2 6s linear infinite}
+.sf-r3 .sf-tick svg{animation:sfS3 6s linear infinite}
+.sf-r4 .sf-tick svg{animation:sfS4 6s linear infinite}
+.sf-r5 .sf-tick svg{animation:sfS5 6s linear infinite}
+.sf-prog{margin-top:11px;height:4px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.sf-fill{height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#22c55e,#4ade80);animation:sfFill 6s cubic-bezier(.4,0,.3,1) infinite}
+.sf-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);background:#15803d;color:#fff;font-family:var(--anim-sans,sans-serif);font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 0 4px rgba(34,197,94,.14);opacity:0;z-index:6;animation:sfBadge 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sfT1{0%,9%{color:#55607a}13%,88%{color:#cfe8dc}94%,100%{color:#55607a}}
+@keyframes sfT2{0%,21%{color:#55607a}25%,88%{color:#cfe8dc}94%,100%{color:#55607a}}
+@keyframes sfT3{0%,33%{color:#55607a}37%,88%{color:#cfe8dc}94%,100%{color:#55607a}}
+@keyframes sfT4{0%,45%{color:#55607a}49%,88%{color:#cfe8dc}94%,100%{color:#55607a}}
+@keyframes sfT5{0%,57%{color:#55607a}61%,88%{color:#cfe8dc}94%,100%{color:#55607a}}
+@keyframes sfK1{0%,9%{background:transparent;border-color:#2a3550}13%,88%{background:#22c55e;border-color:#22c55e}94%,100%{background:transparent;border-color:#2a3550}}
+@keyframes sfK2{0%,21%{background:transparent;border-color:#2a3550}25%,88%{background:#22c55e;border-color:#22c55e}94%,100%{background:transparent;border-color:#2a3550}}
+@keyframes sfK3{0%,33%{background:transparent;border-color:#2a3550}37%,88%{background:#22c55e;border-color:#22c55e}94%,100%{background:transparent;border-color:#2a3550}}
+@keyframes sfK4{0%,45%{background:transparent;border-color:#2a3550}49%,88%{background:#22c55e;border-color:#22c55e}94%,100%{background:transparent;border-color:#2a3550}}
+@keyframes sfK5{0%,57%{background:transparent;border-color:#2a3550}61%,88%{background:#22c55e;border-color:#22c55e}94%,100%{background:transparent;border-color:#2a3550}}
+@keyframes sfS1{0%,9%{opacity:0}13%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes sfS2{0%,21%{opacity:0}25%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes sfS3{0%,33%{opacity:0}37%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes sfS4{0%,45%{opacity:0}49%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes sfS5{0%,57%{opacity:0}61%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes sfFill{0%,7%{width:0}13%{width:20%}25%{width:40%}37%{width:60%}49%{width:80%}61%,88%{width:100%}94%,100%{width:0}}
+@keyframes sfBadge{0%,63%{opacity:0;transform:translate(-50%,-50%) scale(.6)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}75%{transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}94%,100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion: reduce){
+.sf-row,.sf-tick,.sf-tick svg,.sf-fill{animation:none}
+.sf-row{color:#cfe8dc}.sf-tick{background:#22c55e;border-color:#22c55e}.sf-tick svg{opacity:1}.sf-fill{width:100%}
+.sf-badge{opacity:1;animation:none;transform:translate(-50%,-50%) scale(1)}}

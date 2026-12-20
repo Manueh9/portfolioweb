@@ -1,0 +1,13 @@
+/* Contacto y pie. */
+.contact{padding-bottom:44px;text-align:center}
+.contact-h{margin:0 auto;font-size:clamp(56px,10vw,156px);font-weight:800;font-stretch:75%;letter-spacing:-.04em;line-height:.86;max-width:10ch;font-variation-settings:"opsz" 96}
+.contact-p{margin:30px auto 0;font-size:20px;max-width:52ch;color:rgba(255,255,255,.8)}
+.contact .ctas{justify-content:center}
+.btn-email{font-size:clamp(16px,1.9vw,22px);padding:18px 30px}
+.foot{margin:110px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:rgba(255,255,255,.65);text-align:left}
+
+@media (max-width:640px){[data-copy-email]{white-space:normal !important;overflow-wrap:anywhere;text-align:left;max-width:100%}}
+@media (max-width:700px){
+  .btn-email{white-space:normal;word-break:break-all;text-align:left}
+  .contact{padding-bottom:76px}
+}

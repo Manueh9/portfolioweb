@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías — manuelgr.dev</title>
+<meta name="description" content="Guías por módulos de C#, .NET, SQL Server, Git, Docker y CI/CD, con teoría visual, ejemplos y ejercicios interactivos.">
+<script>
+  /* /guias → /guias/ (si no, las rutas relativas de css y js no se encuentran) */
+  if(!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+  /* tema guardado antes de pintar, para que no parpadee */
+  try{ var tema = localStorage.getItem('pf-theme-fusion'); if(tema) document.documentElement.setAttribute('data-theme', tema); }catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css">
+<link rel="stylesheet" href="../css/guias/tokens.css">
+<link rel="stylesheet" href="../css/guias/base.css">
+<link rel="stylesheet" href="../css/guias/bloques.css">
+<link rel="stylesheet" href="../css/guias/paginas.css">
+<script type="module" src="../js/guias/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app" data-scroll="app" data-en="Skip to content">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">manuelgr.dev<span>/guias</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/" class="hide-sm" data-en="Home">Inicio</a>
+      <a href="#/" class="is-active" aria-current="page" data-en="Guides">Guías</a>
+    </nav>
+    <div class="toggles">
+      <button id="langbtn" class="tbtn" type="button">EN</button>
+      <button id="themebtn" class="tbtn" type="button" aria-label="Cambiar tema"></button>
+    </div>
+  </div>
+</header>
+
+<!-- aquí pinta cada página el router (js/guias/nucleo/router.js) -->
+<main id="app"></main>
+
+<footer class="site-foot">
+  <div class="wrap"><span>© 2026 Manuel García Rodríguez</span><a href="/">manuelgr.dev</a></div>
+</footer>
+<noscript><p style="padding:24px">Las guías necesitan JavaScript activado.</p></noscript>
+</body>
+</html>

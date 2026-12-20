@@ -1,0 +1,50 @@
+/* Base: reset, colores (claro y oscuro), tipografía, bandas de color y títulos. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+img,svg{display:block}
+button{font:inherit}
+
+:root{
+  --purple:#512BD4; --on-purple-2:rgba(255,255,255,.8);
+  --paper:#F4F1FF; --lav:#E6DDFF; --ink:#170B3B; --muted:#584D7D; --rule:rgba(23,11,59,.14);
+  --deep:#1C0C4F; --pop:#FFD84D; --card:#FFFFFF;
+  --tc-bg:radial-gradient(120% 110% at 50% 0%,#3a1d9c 0%,#25106a 60%,#1a0b4c 100%);
+  --sf-bg:#170B3B;
+  --anim-mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; --anim-sans:'Bricolage Grotesque',sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --purple:#33188F; --on-purple-2:rgba(255,255,255,.76);
+  --paper:#0E0624; --lav:#170B3A; --ink:#EEE9FF; --muted:#A69DCB; --rule:rgba(238,233,255,.14);
+  --deep:#06021A; --card:#1E1048; --sf-bg:#06021A;
+  color-scheme:dark;
+}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-optical-sizing:auto;font-size:18px;line-height:1.55;background:var(--paper);color:var(--ink);transition:background .3s,color .3s}
+::selection{background:var(--pop);color:#170B3B}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 40px}
+
+.band{padding:110px 0}
+.band-purple{background:var(--purple);color:#fff}
+.band-paper{background:var(--paper);color:var(--ink)}
+.band-deep{background:var(--deep);color:#fff}
+.band-lav{background:var(--lav);color:var(--ink)}
+
+.bigh{margin:0 0 56px;font-size:clamp(48px,7.4vw,112px);font-weight:800;font-stretch:75%;letter-spacing:-.035em;line-height:.9;max-width:12ch;font-variation-settings:"opsz" 96}
+.bigh-ink{color:var(--purple)}
+:root[data-theme="dark"] .bigh-ink{color:#B49CFF}
+.midh{margin:0;font-size:clamp(34px,4vw,52px);font-weight:800;font-stretch:80%;letter-spacing:-.03em;line-height:1}
+
+/* piezas pequeñas que usan proyectos y el modal */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--dot,currentColor);flex-shrink:0}
+
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .band{padding:76px 0}
+  .bigh{margin-bottom:36px}
+}

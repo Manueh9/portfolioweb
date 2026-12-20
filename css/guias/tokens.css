@@ -1,0 +1,26 @@
+/* ============ Tokens: colores, tipografía y modo claro/oscuro ============
+   Mismos valores que la portada (manuelgr.dev). */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+:root{
+  --purple:#512BD4; --on-purple-2:rgba(255,255,255,.8);
+  --paper:#F4F1FF; --lav:#E6DDFF; --ink:#170B3B; --muted:#584D7D; --rule:rgba(23,11,59,.14);
+  --deep:#1C0C4F; --pop:#FFD84D; --card:#FFFFFF; --ok:#1F9D6B; --bad:#E0433A; --type:#512BD4;
+  --code-bg:#170B3B; --code-ink:#ECE7FF;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --purple:#33188F; --on-purple-2:rgba(255,255,255,.76);
+  --paper:#0E0624; --lav:#170B3A; --ink:#EEE9FF; --muted:#A69DCB; --rule:rgba(238,233,255,.14);
+  --deep:#06021A; --card:#1E1048; --ok:#47D19B; --bad:#FF6B61; --type:#B49CFF;
+  --code-bg:#06021A;
+  color-scheme:dark;
+}
+body{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-optical-sizing:auto;font-size:18px;line-height:1.6;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+::selection{background:var(--pop);color:#170B3B}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+code,pre,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1300px;margin:0 auto;padding:0 40px}

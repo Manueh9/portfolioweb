@@ -1,0 +1,38 @@
+/* Mi recorrido (línea de tiempo) y certificaciones. */
+.htl{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;padding-top:34px}
+.htl::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--purple),color-mix(in srgb,var(--purple) 25%,transparent))}
+.htl-item{position:relative}
+.htl-node{position:absolute;top:-34px;left:0;width:21px;height:21px;border-radius:50%;background:var(--lav);border:3px solid var(--purple)}
+.htl-now .htl-node{background:var(--pop);border-color:var(--ink)}
+.htl-period{margin:0 0 10px;font-weight:700;font-size:15px;color:var(--purple)}
+:root[data-theme="dark"] .htl-period{color:#B49CFF}
+:root[data-theme="dark"] .htl::before{background:linear-gradient(90deg,#8C6CFF,rgba(140,108,255,.2))}
+:root[data-theme="dark"] .htl-node{border-color:#8C6CFF}
+.htl-title{margin:0;font-size:clamp(28px,3vw,40px);font-weight:800;font-stretch:85%;letter-spacing:-.025em;line-height:1.05}
+.htl-sub{margin:8px 0 0;color:var(--muted);font-weight:600;font-size:16px}
+.htl-short{margin:14px 0 18px;max-width:54ch}
+.certs-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:90px 0 20px}
+.certs-head p{margin:0;color:var(--muted);font-weight:600}
+.cert-rows{border-top:2px solid var(--ink)}
+.crow{display:grid;grid-template-columns:160px 1fr auto;gap:28px;padding:24px 0;border-bottom:1.5px solid var(--rule);cursor:pointer;align-items:start}
+.crow-date{margin:0}
+.crow-date span{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px}
+.crow h4{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1.12}
+.crow-iss{margin:6px 0 10px;color:var(--muted);font-weight:600;font-size:15.5px}
+.crow-meta{margin-left:10px;padding-left:10px;border-left:1.5px solid var(--rule)}
+.crow-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.crow-more{background:none;border:0;padding:0;font-family:inherit;font-weight:750;font-size:15px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:2px;text-underline-offset:4px}
+.crow-id{font-size:12px;color:var(--muted)}
+.crow:hover h4{color:var(--purple)}
+:root[data-theme="dark"] .crow:hover h4{color:var(--pop)}
+.chip{font-size:13.5px;font-weight:650;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink)}
+
+@media (max-width:1000px){
+  .htl{grid-template-columns:1fr;gap:44px;padding-top:0;padding-left:40px}
+  .htl::before{left:9px;right:auto;top:6px;bottom:6px;width:3px;height:auto;background:linear-gradient(var(--purple),color-mix(in srgb,var(--purple) 25%,transparent))}
+  .htl-node{top:4px;left:-40px}
+}
+@media (max-width:700px){
+  .crow{grid-template-columns:1fr;gap:8px}
+  .crow-side{flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
+}

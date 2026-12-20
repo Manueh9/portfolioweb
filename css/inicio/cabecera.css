@@ -1,0 +1,15 @@
+/* Cabecera fija con el menú y los botones de idioma y tema. */
+.top{position:sticky;top:0;z-index:50;background:var(--purple);color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+.top-in{display:flex;align-items:center;gap:28px;height:68px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:16px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:6px}
+.toggles{display:flex;gap:8px}
+.tbtn{min-width:40px;height:40px;padding:0 10px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;font-weight:800;font-size:13px}
+.tbtn:hover{border-color:var(--pop);color:var(--pop)}
+
+@media (max-width:800px){.nav .hide-sm{display:none}}
+@media (max-width:360px){header .top-in{gap:10px}}
+@media (max-width:1000px){.nav{gap:20px}}
+@media (max-width:700px){.top-in{height:60px;gap:14px}}
